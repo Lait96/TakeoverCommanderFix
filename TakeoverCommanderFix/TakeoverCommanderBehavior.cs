@@ -1,5 +1,4 @@
 using TaleWorlds.Core;
-using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
 namespace TakeoverCommanderFix
@@ -20,17 +19,12 @@ namespace TakeoverCommanderFix
             if (affectedAgent == Mission.MainAgent)
             {
                 _playerWasDown = true;
-                InformationManager.DisplayMessage(new InformationMessage("Main agent removed"));
             }
         }
 
         public override void OnAgentControllerSetToPlayer(Agent agent)
         {
             base.OnAgentControllerSetToPlayer(agent);
-
-            InformationManager.DisplayMessage(
-                new InformationMessage($"OnAgentControllerSetToPlayer: {agent?.Name}")
-            );
 
             if (!_playerWasDown)
                 return;
@@ -82,10 +76,6 @@ namespace TakeoverCommanderFix
             }
 
             playerOrderController.SelectAllFormations(false);
-
-            InformationManager.DisplayMessage(
-                new InformationMessage($"Commander assigned to: {agent.Name}")
-            );
         }
     }
 }
